@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Obsidian &amp; Brass — Six Chess Characters Studio</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Studio Bar -->
+    <header class="top-bar" id="topBar">
+      <div class="brand-group">
+        <span class="brand-gem" aria-hidden="true">◆</span>
+        <div>
+          <span class="brand-kicker" id="charTrait">ROYALTY</span>
+          <h1 class="brand-title" id="charName">King</h1>
+        </div>
+        <p class="brand-desc" id="charDesc">Heavy, slow, commanding — slowly raises a hand and the board trembles.</p>
+      </div>
+
+      <div class="top-controls">
+        <div class="ratio-switch" role="group" aria-label="Viewport Aspect Ratio">
+          <button type="button" class="btn-pill active" id="btnRatio169" data-ratio="16:9">16:9 Laptop</button>
+          <button type="button" class="btn-pill" id="btnRatio916" data-ratio="9:16">9:16 Mobile</button>
+        </div>
+        <button type="button" class="btn-gold" id="btnExport" title="Export 6s 24fps WebM loop">
+          Export 6s Loop
+        </button>
+        <button type="button" class="btn-ghost" id="btnToggleHud" title="Hide UI (H)">
+          Cinema View
+        </button>
+      </div>
+    </header>
+
+    <!-- 3D Viewport Stage -->
+    <main class="stage-area">
+      <div class="cinema-frame ratio-16-9" id="cinemaFrame">
+        <canvas id="sceneCanvas" aria-label="3D Chess Character Stage"></canvas>
+
+        <div class="rec-badge hidden" id="recBadge">
+          <span class="rec-dot"></span>
+          <span id="recText">REC 0.0 / 6.0s</span>
+        </div>
+
+        <div class="speaking-pill hidden" id="speakingPill">
+          <span class="wave-bars" aria-hidden="true">
+            <i></i><i></i><i></i><i></i>
+          </span>
+          <span>Speaking</span>
+        </div>
+      </div>
+    </main>
+
+    <!-- Bottom Studio Dock: Speech Pipeline + Character Selector -->
+    <footer class="bottom-dock" id="bottomDock">
+      <!-- Sarvam AI Voice & Speech Pipeline -->
+      <section class="speech-bar" aria-label="Sarvam AI Speech Pipeline">
+        <button type="button" class="btn-mic" id="btnMic" title="Click to speak (Sarvam STT)">
+          <span class="mic-dot"></span>
+          <span id="btnMicLabel">Speak (STT)</span>
+        </button>
+
+        <button type="button" class="btn-tts" id="btnSpeak" title="Hear character monologue (Sarvam TTS)">
+          Narrate (TTS)
+        </button>
+
+        <form class="voice-prompt-form" id="voicePromptForm">
+          <input
+            type="text"
+            id="voicePromptInput"
+            placeholder="Ask the piece or say 'show queen', 'mobile', 'export'..."
+            autocomplete="off"
+          />
+          <button type="submit" class="btn-send">Send</button>
+        </form>
+
+        <div class="speech-status" id="speechStatus">Sarvam Speech Ready</div>
+      </section>
+
+      <div class="caption-strip hidden" id="captionStrip">
+        <span class="caption-label" id="captionLabel">Voice:</span>
+        <span class="caption-text" id="captionText"></span>
+      </div>
+
+      <!-- 6s 24fps Loop Scrubber -->
+      <div class="timeline-row">
+        <div class="loop-bar">
+          <div class="loop-fill" id="loopFill"></div>
+        </div>
+        <span class="loop-time" id="loopTime">0.00s / 6.00s · 24fps</span>
+      </div>
+
+      <!-- Six Chess Characters -->
+      <nav class="char-selector" id="charSelector" aria-label="Select Chess Character">
+        <button type="button" class="char-btn active" data-char="king">
+          <span class="char-btn-title">King</span>
+          <span class="char-btn-sub">Royalty</span>
+        </button>
+        <button type="button" class="char-btn" data-char="queen">
+          <span class="char-btn-title">Queen</span>
+          <span class="char-btn-sub">Regal Dominance</span>
+        </button>
+        <button type="button" class="char-btn" data-char="bishop">
+          <span class="char-btn-title">Bishop</span>
+          <span class="char-btn-sub">Devoted</span>
+        </button>
+        <button type="button" class="char-btn" data-char="knight">
+          <span class="char-btn-title">Knight</span>
+          <span class="char-btn-sub">Aggressive</span>
+        </button>
+        <button type="button" class="char-btn" data-char="rook">
+          <span class="char-btn-title">Rook</span>
+          <span class="char-btn-sub">Calm</span>
+        </button>
+        <button type="button" class="char-btn" data-char="pawn">
+          <span class="char-btn-title">Pawn</span>
+          <span class="char-btn-sub">Underdog</span>
+        </button>
+      </nav>
+    </footer>
+
+    <button type="button" class="restore-hud-btn hidden" id="btnRestoreHud" title="Show Studio UI (H)">
+      Show Studio UI
+    </button>
+  </div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "obsidian-brass-chess-sarvam",
+  "version": "1.0.0",
+  "description": "Cinematic 3D Chess Character Studio (16:9 Laptop & 9:16 Mobile) with Sarvam AI Speech-to-Text, Text-to-Speech, and Chat pipeline.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
