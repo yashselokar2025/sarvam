@@ -24,6 +24,9 @@ const cinemaFrame = document.getElementById('cinemaFrame');
 const canvas = document.getElementById('sceneCanvas');
 const btnRestoreHud = document.getElementById('btnRestoreHud');
 const btnToggleHud = document.getElementById('btnToggleHud');
+const btnGuide = document.getElementById('btnGuide');
+const btnCloseGuide = document.getElementById('btnCloseGuide');
+const guideModal = document.getElementById('guideModal');
 const btnRatio169 = document.getElementById('btnRatio169');
 const btnRatio916 = document.getElementById('btnRatio916');
 const btnExport = document.getElementById('btnExport');
@@ -328,8 +331,21 @@ function toggleHud(forceShow) {
 btnToggleHud.addEventListener('click', () => toggleHud(false));
 btnRestoreHud.addEventListener('click', () => toggleHud(true));
 
+function toggleGuide(forceShow) {
+  const show = forceShow !== undefined ? forceShow : guideModal.classList.contains('hidden');
+  guideModal.classList.toggle('hidden', !show);
+}
+
+btnGuide.addEventListener('click', () => toggleGuide(true));
+btnCloseGuide.addEventListener('click', () => toggleGuide(false));
+guideModal.addEventListener('click', (e) => {
+  if (e.target === guideModal) toggleGuide(false);
+});
+
 window.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') toggleGuide(false);
   if (document.activeElement === voicePromptInput) return;
+  if (e.key.toLowerCase() === 'g') toggleGuide();
   if (e.key.toLowerCase() === 'h') toggleHud();
   if (e.key.toLowerCase() === 'r') setAspectRatio(activeRatio === '16:9' ? '9:16' : '16:9');
   const keys = ['king', 'queen', 'bishop', 'knight', 'rook', 'pawn'];

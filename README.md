@@ -95,3 +95,32 @@ Then open **http://localhost:8080** in your browser.
 | `1` – `6` | Select King, Queen, Bishop, Knight, Rook, or Pawn |
 | `R` | Toggle between **16:9 Laptop** and **9:16 Mobile** |
 | `H` | Toggle **Cinema View** (hides all HUD/UI for clean viewing) |
+| `G` | Open / close the in-app **Full Gameplay & Studio Guide** |
+| `Esc` | Close the Guide modal |
+
+---
+
+## Full Gameplay & Walkthrough Guide
+
+### Step 1: Launch & Choose Your Screen Mode
+1. Start the server (`npm start`) and open **http://localhost:8080** in Chrome or Edge.
+2. In the top bar, choose **16:9 Laptop** for widescreen desktop framing or **9:16 Mobile** for vertical phone/Reels/Shorts framing (or press `R`). On mobile screens, the studio automatically defaults to **9:16**.
+
+### Step 2: Inspect the Six Chess Characters
+- Select any character in the bottom dock (`King`, `Queen`, `Bishop`, `Knight`, `Rook`, `Pawn`) or press `1`–`6`.
+- Watch the 6-second 24fps loop bar at the bottom: each piece performs its signature beat once per loop while the 35mm-equivalent eye-level camera performs a seamless 15° oscillating orbit with subtle handheld drift.
+- Click **Cinema View** (or press `H`) to hide all controls for a clean, zero-text, zero-watermark view.
+
+### Step 3: Voice & Speech Interaction (Sarvam AI)
+1. **Hear the Piece Speak (TTS):** Click **Narrate (TTS)** to play the active piece's dramatic monologue using Sarvam `bulbul:v3`. Its rim lights pulse in sync with the audio.
+2. **Control by Voice (STT):** Click **Speak (STT)**, allow microphone access, speak clearly, and click **Stop & Send**. Sarvam `saaras:v3` transcribes your voice and executes it:
+   - *Character switching:* `"Show Queen"`, `"Switch to Knight"`, `"Bishop"`
+   - *Viewport switching:* `"Mobile"`, `"9:16"`, `"Laptop"`, `"16:9"`
+   - *Actions:* `"Narrate"`, `"Export"`
+3. **Ask the Piece Anything:** Speak or type any question in the prompt bar (e.g., *"Why do you tremble the board?"* or *"Who are you afraid of?"*). Sarvam `sarvam-m` generates an in-character reply and `bulbul:v3` speaks it aloud.
+
+### Step 4: Export 6-Second 24fps Video Loops
+1. Pick a character (`1`–`6`) and framing (**16:9 Laptop** or **9:16 Mobile**).
+2. Click **Export 6s Loop**.
+3. The studio resets to `0.00s`, records a clean 6-second 24fps `.webm` stream (`REC 0.0 / 6.0s` badge appears outside the canvas), and automatically downloads `chess-<piece>-16x9-laptop-24fps.webm` or `chess-<piece>-9x16-mobile-24fps.webm`.
+

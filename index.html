@@ -38,6 +38,9 @@
         <button type="button" class="btn-ghost" id="btnToggleHud" title="Hide UI (H)">
           Cinema View
         </button>
+        <button type="button" class="btn-ghost" id="btnGuide" title="Full Gameplay &amp; Voice Guide (G)">
+          Guide
+        </button>
       </div>
     </header>
 
@@ -131,6 +134,54 @@
     <button type="button" class="restore-hud-btn hidden" id="btnRestoreHud" title="Show Studio UI (H)">
       Show Studio UI
     </button>
+
+    <!-- Interactive Gameplay & Voice Guide Modal -->
+    <div class="guide-backdrop hidden" id="guideModal" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+      <div class="guide-card">
+        <div class="guide-header">
+          <div>
+            <span class="brand-kicker">WALKTHROUGH &amp; CONTROLS</span>
+            <h2 id="guideTitle">Full Gameplay &amp; Studio Guide</h2>
+          </div>
+          <button type="button" class="btn-ghost" id="btnCloseGuide">Close (Esc)</button>
+        </div>
+
+        <div class="guide-body">
+          <section class="guide-section">
+            <h3>1. Choose Your Viewport (Laptop vs Mobile)</h3>
+            <p>Click <strong>16:9 Laptop</strong> or <strong>9:16 Mobile</strong> in the top bar (or press <code>R</code>) to switch framing. On phones, the studio auto-selects 9:16 portrait mode.</p>
+          </section>
+
+          <section class="guide-section">
+            <h3>2. Explore the 6 Chess Characters</h3>
+            <p>Click any piece in the bottom bar (or press keys <code>1</code>–<code>6</code>) to watch its 6-second 24fps seamless loop and signature beat:</p>
+            <ul>
+              <li><strong>1 · King (Royalty):</strong> Raises his hand; the chessboard trembles.</li>
+              <li><strong>2 · Queen (Regal Dominance):</strong> Tilts her head; key and rim lights sharpen.</li>
+              <li><strong>3 · Bishop (Devoted):</strong> Glides forward silently without moving legs.</li>
+              <li><strong>4 · Knight (Aggressive):</strong> Paws the ground twice, then lunges half a step.</li>
+              <li><strong>5 · Rook (Calm):</strong> Rotates turret shoulders and locks in with a stone thud.</li>
+              <li><strong>6 · Pawn (Underdog):</strong> Looks left, right, then squares up nervously.</li>
+            </ul>
+          </section>
+
+          <section class="guide-section">
+            <h3>3. Talk &amp; Listen (Sarvam AI Speech Pipeline)</h3>
+            <ul>
+              <li><strong>Narrate (TTS):</strong> Click <strong>Narrate (TTS)</strong> to hear the active piece speak its dramatic monologue aloud (<code>bulbul:v3</code>).</li>
+              <li><strong>Speak (STT):</strong> Click <strong>Speak (STT)</strong>, speak into your mic, then click <strong>Stop &amp; Send</strong> to transcribe via <code>saaras:v3</code>.</li>
+              <li><strong>Voice Commands:</strong> Say <em>&ldquo;Show Queen&rdquo;</em>, <em>&ldquo;Switch to Knight&rdquo;</em>, <em>&ldquo;Mobile&rdquo;</em>, <em>&ldquo;Laptop&rdquo;</em>, <em>&ldquo;Export&rdquo;</em>, or <em>&ldquo;Narrate&rdquo;</em>.</li>
+              <li><strong>Ask Any Question:</strong> Speak or type a question (e.g., <em>&ldquo;Why are you afraid?&rdquo;</em>) to get an in-character reply spoken back to you!</li>
+            </ul>
+          </section>
+
+          <section class="guide-section">
+            <h3>4. Export 6-Second 24fps Video Loops</h3>
+            <p>Select your character and aspect ratio (16:9 or 9:16), then click <strong>Export 6s Loop</strong>. The studio resets to frame <code>0.00s</code> and downloads a clean <code>.webm</code> loop with zero HUD overlays.</p>
+          </section>
+        </div>
+      </div>
+    </div>
   </div>
 
   <script type="module" src="main.js"></script>
